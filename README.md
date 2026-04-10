@@ -65,8 +65,13 @@ MIT
 
 ## Publishing
 
-The package is set up to publish publicly to npm from GitHub Actions. A release
-tag such as `v0.2.1` is expected to point to a commit whose `package.json`
-version matches the tag. The workflow then installs dependencies with `npm ci`,
-builds the package, and publishes it to npm using an `NPM_TOKEN` repository
-secret.
+The package is set up to publish publicly to npm from GitHub Actions using npm
+Trusted Publishing via GitHub OIDC.
+
+A release tag such as `v0.2.1` is expected to point to a commit whose
+`package.json` version matches the tag. The workflow then installs dependencies
+with `npm ci`, builds the package, and publishes it to npm without a long-lived
+publish token.
+
+For this to work, the package must be configured on npm with a trusted
+publisher that points to the matching GitHub repository and workflow filename.

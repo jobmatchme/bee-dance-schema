@@ -1,0 +1,181 @@
+{
+	"$id": "https://jobmatch.me/schemas/bee-dance/item-part.json",
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"oneOf": [
+		{
+			"title": "TextPart",
+			"type": "object",
+			"required": ["kind", "text"],
+			"properties": {
+				"kind": { "const": "text" },
+				"text": { "type": "string" }
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "StatusPart",
+			"type": "object",
+			"required": ["kind", "status"],
+			"properties": {
+				"kind": { "const": "status" },
+				"status": { "type": "string" },
+				"level": {
+					"type": "string",
+					"enum": ["info", "warning", "error"]
+				}
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "ApprovalPart",
+			"type": "object",
+			"required": ["kind", "approvalId", "title"],
+			"properties": {
+				"kind": { "const": "approval" },
+				"approvalId": { "$ref": "common.json#/$defs/id" },
+				"title": { "type": "string" },
+				"summary": { "type": "string" },
+				"details": {},
+				"options": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": ["id", "label"],
+						"properties": {
+							"id": { "type": "string" },
+							"label": { "type": "string" }
+						},
+						"additionalProperties": false
+					}
+				}
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "ArtifactRefPart",
+			"type": "object",
+			"required": ["kind", "artifactId"],
+			"properties": {
+				"kind": { "const": "artifactRef" },
+				"artifactId": { "$ref": "common.json#/$defs/id" },
+				"name": { "type": "string" },
+				"title": { "type": "string" },
+				"mimeType": { "type": "string" },
+				"uri": { "type": "string" },
+				"sizeBytes": { "type": "integer", "minimum": 0 }
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "JsonPart",
+			"type": "object",
+			"required": ["kind", "value"],
+			"properties": {
+				"kind": { "const": "json" },
+				"value": {}
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "DiffPart",
+			"type": "object",
+			"required": ["kind", "files"],
+			"properties": {
+				"kind": { "const": "diff" },
+				"files": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": ["path", "diff"],
+						"properties": {
+							"path": { "type": "string" },
+							"diff": { "type": "string" }
+						},
+						"additionalProperties": false
+					}
+				}
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "ChoicePart",
+			"type": "object",
+			"required": ["kind", "choiceId", "title", "options"],
+			"properties": {
+				"kind": { "const": "choice" },
+				"choiceId": { "$ref": "common.json#/$defs/id" },
+				"title": { "type": "string" },
+				"summary": { "type": "string" },
+				"options": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "object",
+						"required": ["id", "label"],
+						"properties": {
+							"id": { "type": "string" },
+							"label": { "type": "string" },
+							"description": { "type": "string" }
+						},
+						"additionalProperties": false
+					}
+				}
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "FormPart",
+			"type": "object",
+			"required": ["kind", "formId", "title", "fields"],
+			"properties": {
+				"kind": { "const": "form" },
+				"formId": { "$ref": "common.json#/$defs/id" },
+				"title": { "type": "string" },
+				"fields": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": ["name", "label", "type"],
+						"properties": {
+							"name": { "type": "string" },
+							"label": { "type": "string" },
+							"type": {
+								"type": "string",
+								"enum": ["text", "textarea", "number", "boolean", "select"]
+							},
+							"required": { "type": "boolean" },
+							"options": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"required": ["id", "label"],
+									"properties": {
+										"id": { "type": "string" },
+										"label": { "type": "string" }
+									},
+									"additionalProperties": false
+								}
+							}
+						},
+						"additionalProperties": false
+					}
+				}
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "LogPart",
+			"type": "object",
+			"required": ["kind", "text"],
+			"properties": {
+				"kind": { "const": "log" },
+				"text": { "type": "string" },
+				"stream": {
+					"type": "string",
+					"enum": ["stdout", "stderr", "combined"]
+				}
+			},
+			"additionalProperties": false
+		}
+	]
+}

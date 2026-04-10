@@ -1,0 +1,21 @@
+{
+	"$id": "https://jobmatch.me/schemas/bee-dance/protocol-welcome.json",
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"required": ["protocolVersion", "selectedCoreVersion", "capabilities"],
+	"properties": {
+		"protocolVersion": {
+			"$ref": "common.json#/$defs/protocolVersion"
+		},
+		"selectedCoreVersion": {
+			"$ref": "common.json#/$defs/protocolVersion"
+		},
+		"selectedProfile": {
+			"type": "string"
+		},
+		"capabilities": {
+			"$ref": "capabilities.json"
+		}
+	},
+	"additionalProperties": false
+}

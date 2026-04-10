@@ -1,0 +1,19 @@
+{
+	"$id": "https://jobmatch.me/schemas/bee-dance/actor-ref.json",
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"required": ["kind", "id"],
+	"properties": {
+		"kind": {
+			"type": "string",
+			"enum": ["human", "agent", "system"]
+		},
+		"id": {
+			"$ref": "common.json#/$defs/id"
+		},
+		"displayName": {
+			"type": "string"
+		}
+	},
+	"additionalProperties": false
+}

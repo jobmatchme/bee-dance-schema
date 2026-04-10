@@ -1,0 +1,40 @@
+{
+	"$id": "https://jobmatch.me/schemas/bee-dance/event-item.json",
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"oneOf": [
+		{
+			"title": "ItemAppendedEvent",
+			"type": "object",
+			"required": ["eventType", "item"],
+			"properties": {
+				"eventType": { "const": "item.appended" },
+				"item": { "$ref": "item.json" }
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "ItemUpdatedEvent",
+			"type": "object",
+			"required": ["eventType", "itemId"],
+			"properties": {
+				"eventType": { "const": "item.updated" },
+				"itemId": { "$ref": "common.json#/$defs/id" },
+				"appendParts": {
+					"type": "array",
+					"items": { "$ref": "item-part.json" }
+				}
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "ItemCompletedEvent",
+			"type": "object",
+			"required": ["eventType", "itemId"],
+			"properties": {
+				"eventType": { "const": "item.completed" },
+				"itemId": { "$ref": "common.json#/$defs/id" }
+			},
+			"additionalProperties": false
+		}
+	]
+}

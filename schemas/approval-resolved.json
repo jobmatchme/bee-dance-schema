@@ -1,0 +1,16 @@
+{
+	"$id": "https://jobmatch.me/schemas/bee-dance/approval-resolved.json",
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"required": ["decision"],
+	"properties": {
+		"decision": {
+			"type": "string",
+			"enum": ["approved", "rejected", "cancelled"]
+		},
+		"comment": {
+			"type": "string"
+		}
+	},
+	"additionalProperties": false
+}

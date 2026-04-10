@@ -1,0 +1,28 @@
+{
+	"$id": "https://jobmatch.me/schemas/bee-dance/common.json",
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$defs": {
+		"id": {
+			"type": "string",
+			"minLength": 1
+		},
+		"timestamp": {
+			"type": "string",
+			"format": "date-time"
+		},
+		"protocolVersion": {
+			"type": "string",
+			"minLength": 1
+		},
+		"nonEmptyString": {
+			"type": "string",
+			"minLength": 1
+		},
+		"stringMap": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "string"
+			}
+		}
+	}
+}

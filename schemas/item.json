@@ -1,0 +1,40 @@
+{
+	"$id": "https://jobmatch.me/schemas/bee-dance/item.json",
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"required": ["id", "kind", "role", "parts"],
+	"properties": {
+		"id": {
+			"$ref": "common.json#/$defs/id"
+		},
+		"kind": {
+			"type": "string",
+			"enum": ["message", "thinking", "artifact", "status", "question", "action"]
+		},
+		"role": {
+			"type": "string",
+			"enum": ["user", "assistant", "system", "tool"]
+		},
+		"parts": {
+			"type": "array",
+			"items": {
+				"$ref": "item-part.json"
+			}
+		},
+		"references": {
+			"type": "array",
+			"items": {
+				"$ref": "common.json#/$defs/id"
+			}
+		},
+		"tags": {
+			"type": "array",
+			"items": { "type": "string" }
+		},
+		"visibility": {
+			"type": "string",
+			"enum": ["private", "shared", "public"]
+		}
+	},
+	"additionalProperties": false
+}

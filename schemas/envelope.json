@@ -1,0 +1,186 @@
+{
+	"$id": "https://jobmatch.me/schemas/bee-dance/envelope.json",
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"oneOf": [
+		{
+			"title": "ProtocolHelloEnvelope",
+			"type": "object",
+			"required": ["id", "type", "name", "time", "from", "payload"],
+			"properties": {
+				"id": { "$ref": "common.json#/$defs/id" },
+				"type": { "const": "command" },
+				"name": { "const": "protocol.hello" },
+				"time": { "$ref": "common.json#/$defs/timestamp" },
+				"sessionId": { "$ref": "common.json#/$defs/id" },
+				"threadId": { "$ref": "common.json#/$defs/id" },
+				"turnId": { "$ref": "common.json#/$defs/id" },
+				"from": { "$ref": "actor-ref.json" },
+				"to": { "$ref": "actor-ref.json" },
+				"replyTo": { "type": ["string", "null"] },
+				"audience": {
+					"type": "string",
+					"enum": ["direct", "channel", "broadcast"]
+				},
+				"visibility": {
+					"type": "string",
+					"enum": ["private", "shared", "public"]
+				},
+				"tags": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
+				"references": {
+					"type": "array",
+					"items": { "$ref": "common.json#/$defs/id" }
+				},
+				"payload": { "$ref": "protocol-hello.json" }
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "ProtocolWelcomeEnvelope",
+			"type": "object",
+			"required": ["id", "type", "name", "time", "from", "payload"],
+			"properties": {
+				"id": { "$ref": "common.json#/$defs/id" },
+				"type": { "const": "response" },
+				"name": { "const": "protocol.welcome" },
+				"time": { "$ref": "common.json#/$defs/timestamp" },
+				"sessionId": { "$ref": "common.json#/$defs/id" },
+				"threadId": { "$ref": "common.json#/$defs/id" },
+				"turnId": { "$ref": "common.json#/$defs/id" },
+				"from": { "$ref": "actor-ref.json" },
+				"to": { "$ref": "actor-ref.json" },
+				"replyTo": { "type": ["string", "null"] },
+				"payload": { "$ref": "protocol-welcome.json" }
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "TurnStartEnvelope",
+			"type": "object",
+			"required": ["id", "type", "name", "time", "sessionId", "turnId", "from", "payload"],
+			"properties": {
+				"id": { "$ref": "common.json#/$defs/id" },
+				"type": { "const": "command" },
+				"name": { "const": "turn.start" },
+				"time": { "$ref": "common.json#/$defs/timestamp" },
+				"sessionId": { "$ref": "common.json#/$defs/id" },
+				"threadId": { "$ref": "common.json#/$defs/id" },
+				"turnId": { "$ref": "common.json#/$defs/id" },
+				"from": { "$ref": "actor-ref.json" },
+				"to": { "$ref": "actor-ref.json" },
+				"replyTo": { "type": ["string", "null"] },
+				"payload": { "$ref": "turn-start.json" }
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "TurnCancelEnvelope",
+			"type": "object",
+			"required": ["id", "type", "name", "time", "sessionId", "turnId", "from", "payload"],
+			"properties": {
+				"id": { "$ref": "common.json#/$defs/id" },
+				"type": { "const": "command" },
+				"name": { "const": "turn.cancel" },
+				"time": { "$ref": "common.json#/$defs/timestamp" },
+				"sessionId": { "$ref": "common.json#/$defs/id" },
+				"threadId": { "$ref": "common.json#/$defs/id" },
+				"turnId": { "$ref": "common.json#/$defs/id" },
+				"from": { "$ref": "actor-ref.json" },
+				"to": { "$ref": "actor-ref.json" },
+				"replyTo": { "type": ["string", "null"] },
+				"payload": { "$ref": "turn-cancel.json" }
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "RunEventEnvelope",
+			"type": "object",
+			"required": ["id", "type", "name", "time", "sessionId", "turnId", "from", "payload"],
+			"properties": {
+				"id": { "$ref": "common.json#/$defs/id" },
+				"type": { "const": "event" },
+				"name": {
+					"enum": ["run.started", "run.completed", "run.failed"]
+				},
+				"time": { "$ref": "common.json#/$defs/timestamp" },
+				"sessionId": { "$ref": "common.json#/$defs/id" },
+				"threadId": { "$ref": "common.json#/$defs/id" },
+				"turnId": { "$ref": "common.json#/$defs/id" },
+				"from": { "$ref": "actor-ref.json" },
+				"to": { "$ref": "actor-ref.json" },
+				"replyTo": { "type": ["string", "null"] },
+				"payload": { "$ref": "event-run.json" }
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "ItemEventEnvelope",
+			"type": "object",
+			"required": ["id", "type", "name", "time", "sessionId", "turnId", "from", "payload"],
+			"properties": {
+				"id": { "$ref": "common.json#/$defs/id" },
+				"type": { "const": "event" },
+				"name": {
+					"enum": ["item.appended", "item.updated", "item.completed"]
+				},
+				"time": { "$ref": "common.json#/$defs/timestamp" },
+				"sessionId": { "$ref": "common.json#/$defs/id" },
+				"threadId": { "$ref": "common.json#/$defs/id" },
+				"turnId": { "$ref": "common.json#/$defs/id" },
+				"from": { "$ref": "actor-ref.json" },
+				"to": { "$ref": "actor-ref.json" },
+				"replyTo": { "type": ["string", "null"] },
+				"payload": { "$ref": "event-item.json" }
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "ActionEventEnvelope",
+			"type": "object",
+			"required": ["id", "type", "name", "time", "sessionId", "turnId", "from", "payload"],
+			"properties": {
+				"id": { "$ref": "common.json#/$defs/id" },
+				"type": {
+					"enum": ["event", "response"]
+				},
+				"name": {
+					"enum": ["action.requested", "action.resolved"]
+				},
+				"time": { "$ref": "common.json#/$defs/timestamp" },
+				"sessionId": { "$ref": "common.json#/$defs/id" },
+				"threadId": { "$ref": "common.json#/$defs/id" },
+				"turnId": { "$ref": "common.json#/$defs/id" },
+				"from": { "$ref": "actor-ref.json" },
+				"to": { "$ref": "actor-ref.json" },
+				"replyTo": { "type": ["string", "null"] },
+				"payload": { "$ref": "event-action.json" }
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "ApprovalEventEnvelope",
+			"type": "object",
+			"required": ["id", "type", "name", "time", "sessionId", "turnId", "from", "payload"],
+			"properties": {
+				"id": { "$ref": "common.json#/$defs/id" },
+				"type": {
+					"enum": ["event", "response"]
+				},
+				"name": {
+					"enum": ["approval.requested", "approval.resolved"]
+				},
+				"time": { "$ref": "common.json#/$defs/timestamp" },
+				"sessionId": { "$ref": "common.json#/$defs/id" },
+				"threadId": { "$ref": "common.json#/$defs/id" },
+				"turnId": { "$ref": "common.json#/$defs/id" },
+				"from": { "$ref": "actor-ref.json" },
+				"to": { "$ref": "actor-ref.json" },
+				"replyTo": { "type": ["string", "null"] },
+				"payload": { "$ref": "event-approval.json" }
+			},
+			"additionalProperties": false
+		}
+	]
+}

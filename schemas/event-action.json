@@ -1,0 +1,39 @@
+{
+	"$id": "https://jobmatch.me/schemas/bee-dance/event-action.json",
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"oneOf": [
+		{
+			"title": "ActionRequestedEvent",
+			"type": "object",
+			"required": ["eventType", "actionId", "kind"],
+			"properties": {
+				"eventType": { "const": "action.requested" },
+				"actionId": { "$ref": "common.json#/$defs/id" },
+				"kind": {
+					"type": "string",
+					"enum": ["tool_call", "ui_action", "delegate", "memory_query"]
+				},
+				"tool": { "type": "string" },
+				"arguments": {},
+				"summary": { "type": "string" }
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "ActionResolvedResponseLikeEvent",
+			"type": "object",
+			"required": ["eventType", "actionId", "status"],
+			"properties": {
+				"eventType": { "const": "action.resolved" },
+				"actionId": { "$ref": "common.json#/$defs/id" },
+				"status": {
+					"type": "string",
+					"enum": ["completed", "failed", "rejected", "cancelled"]
+				},
+				"output": {},
+				"error": { "type": "string" }
+			},
+			"additionalProperties": false
+		}
+	]
+}

@@ -1,0 +1,36 @@
+{
+	"$id": "https://jobmatch.me/schemas/bee-dance/event-run.json",
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"oneOf": [
+		{
+			"title": "RunStartedEvent",
+			"type": "object",
+			"required": ["eventType"],
+			"properties": {
+				"eventType": { "const": "run.started" },
+				"workspaceDir": { "type": "string" }
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "RunCompletedEvent",
+			"type": "object",
+			"required": ["eventType"],
+			"properties": {
+				"eventType": { "const": "run.completed" },
+				"stopReason": { "type": "string" }
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "RunFailedEvent",
+			"type": "object",
+			"required": ["eventType", "error"],
+			"properties": {
+				"eventType": { "const": "run.failed" },
+				"error": { "type": "string" }
+			},
+			"additionalProperties": false
+		}
+	]
+}

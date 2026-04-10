@@ -1,0 +1,34 @@
+{
+	"$id": "https://jobmatch.me/schemas/bee-dance/event-approval.json",
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"oneOf": [
+		{
+			"title": "ApprovalRequestedEvent",
+			"type": "object",
+			"required": ["eventType", "approvalId", "scope", "summary"],
+			"properties": {
+				"eventType": { "const": "approval.requested" },
+				"approvalId": { "$ref": "common.json#/$defs/id" },
+				"scope": { "type": "string" },
+				"summary": { "type": "string" },
+				"details": {}
+			},
+			"additionalProperties": false
+		},
+		{
+			"title": "ApprovalResolvedResponseLikeEvent",
+			"type": "object",
+			"required": ["eventType", "approvalId", "decision"],
+			"properties": {
+				"eventType": { "const": "approval.resolved" },
+				"approvalId": { "$ref": "common.json#/$defs/id" },
+				"decision": {
+					"type": "string",
+					"enum": ["approved", "rejected", "cancelled"]
+				},
+				"comment": { "type": "string" }
+			},
+			"additionalProperties": false
+		}
+	]
+}

@@ -1,0 +1,26 @@
+{
+	"$id": "https://jobmatch.me/schemas/bee-dance/turn-start.json",
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"required": ["input"],
+	"properties": {
+		"input": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"$ref": "item-part.json"
+			}
+		},
+		"hints": {
+			"type": "object",
+			"properties": {
+				"mode": {
+					"type": "string",
+					"enum": ["interactive", "background", "review", "execute"]
+				}
+			},
+			"additionalProperties": true
+		}
+	},
+	"additionalProperties": false
+}

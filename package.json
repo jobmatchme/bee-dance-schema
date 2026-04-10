@@ -1,6 +1,6 @@
 {
 	"name": "@jobmatchme/bee-dance-schema",
-	"version": "0.2.3",
+	"version": "0.2.4",
 	"description": "JSON Schemas for the Bee Dance agent communication protocol",
 	"type": "module",
 	"main": "./dist/index.js",

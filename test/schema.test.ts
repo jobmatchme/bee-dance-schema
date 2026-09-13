@@ -8,5 +8,8 @@ describe("bee-dance-schema", () => {
 		expect(BEE_PROTOCOL_SCHEMAS.protocolHello.properties).toHaveProperty("capabilities");
 		expect(BEE_PROTOCOL_SCHEMAS.itemPart.oneOf).toHaveLength(9);
 		expect(BEE_PROTOCOL_SCHEMAS.common.$defs).toHaveProperty("timestamp");
+		expect(BEE_PROTOCOL_VERSION_MANIFEST.schemaVersion).toBe("0.1.1");
+		const runCompleted = BEE_PROTOCOL_SCHEMAS.eventRun.oneOf.find((event) => event.title === "RunCompletedEvent");
+		expect(runCompleted?.properties).toHaveProperty("usage");
 	});
 });

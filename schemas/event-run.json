@@ -18,7 +18,62 @@
 			"required": ["eventType"],
 			"properties": {
 				"eventType": { "const": "run.completed" },
-				"stopReason": { "type": "string" }
+				"stopReason": { "type": "string" },
+				"usage": {
+					"type": "object",
+					"required": [
+						"provider",
+						"model",
+						"reasoningEffort",
+						"input",
+						"output",
+						"cacheRead",
+						"cacheWrite",
+						"cost"
+					],
+					"properties": {
+						"provider": { "type": "string", "minLength": 1 },
+						"model": { "type": "string", "minLength": 1 },
+						"reasoningEffort": {
+							"type": "string",
+							"enum": ["off", "minimal", "low", "medium", "high", "xhigh", "max"]
+						},
+						"input": { "type": "integer", "minimum": 0 },
+						"output": { "type": "integer", "minimum": 0 },
+						"cacheRead": { "type": "integer", "minimum": 0 },
+						"cacheWrite": { "type": "integer", "minimum": 0 },
+						"cost": {
+							"oneOf": [
+								{
+									"type": "object",
+									"required": ["status", "currency", "input", "output", "cacheRead", "cacheWrite", "total"],
+									"properties": {
+										"status": { "const": "estimated" },
+										"currency": { "const": "USD" },
+										"input": { "type": "number", "minimum": 0 },
+										"output": { "type": "number", "minimum": 0 },
+										"cacheRead": { "type": "number", "minimum": 0 },
+										"cacheWrite": { "type": "number", "minimum": 0 },
+										"total": { "type": "number", "minimum": 0 }
+									},
+									"additionalProperties": false
+								},
+								{
+									"type": "object",
+									"required": ["status", "currency"],
+									"properties": {
+										"status": { "const": "unavailable" },
+										"currency": { "const": "USD" }
+									},
+									"additionalProperties": false
+								}
+							]
+						},
+						"contextTokens": { "type": "integer", "minimum": 0 },
+						"contextWindow": { "type": "integer", "minimum": 1 }
+					},
+					"additionalProperties": false
+				}
 			},
 			"additionalProperties": false
 		},
